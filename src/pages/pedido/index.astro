@@ -60,7 +60,7 @@ import { sitio } from '../../lib/sitio';
 </Base>
 
 <script>
-  import { cargarCarta, formatoEuros, guardarTicket, leerTicket, type PlatoResumen } from '../../lib/ticket';
+  import { cargarCarta, formatoEuros, guardarTicket, leerTicket, sincronizarTicketConCarta, type PlatoResumen } from '../../lib/ticket';
   import { sitio } from '../../lib/sitio';
 
   const caja = document.getElementById('pedido')!;
@@ -100,7 +100,9 @@ import { sitio } from '../../lib/sitio';
   }
 
   (async () => {
-    mapa = new Map((await cargarCarta()).map((p) => [p.id, p]));
+    const platosCarta = await cargarCarta();
+    sincronizarTicketConCarta(platosCarta);
+    mapa = new Map(platosCarta.map((p) => [p.id, p]));
     if (!leerTicket().some((l) => mapa.has(l.id))) { vacio.hidden = false; return; }
     caja.hidden = false; resumen(); franjas();
   })();

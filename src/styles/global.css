@@ -161,10 +161,11 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .rail { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
 @media (min-width: 1040px) { .rail { flex-direction: column; overflow: visible; position: sticky; top: 84px; } }
 .tesela { flex: none; scroll-snap-align: start; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 150px; min-height: 68px; padding: 10px 16px; border: 3px solid transparent; border-radius: 16px; background: var(--c); color: #101214; font: 900 1.1rem/1.05 var(--f-ui); letter-spacing: -0.01em; cursor: pointer; text-align: left; }
-.tesela small { font: 700 0.8rem var(--f-ui); opacity: 0.75; }
+.tesela small { font: 700 0.8rem var(--f-ui); opacity: 0.88; color: #0b0d0f; }
 .tesela[aria-pressed='true'] { border-color: #fff; box-shadow: 0 0 0 3px var(--c), 0 8px 20px -8px rgba(0, 0, 0, 0.7); transform: scale(1.02); }
 .tesela:hover { filter: brightness(1.08); }
 .tesela--todo { --c: var(--panel-2); color: var(--texto); border-color: var(--borde); }
+.tesela--todo small { color: inherit; } /* la tesela «Toda la carta» es oscura: el texto claro se queda */
 .tesela--todo[aria-pressed='true'] { border-color: #fff; box-shadow: none; }
 .rail__filtros { padding: 12px 4px 0; display: grid; gap: 8px; min-width: 180px; }
 .rail__filtros legend { font: 800 0.9rem var(--f-ui); color: var(--gris); padding: 0; margin-bottom: 6px; }
@@ -360,3 +361,23 @@ td.centro, th.centro { text-align: center; }
 .legal p, .legal li { max-width: 72ch; }
 .legal ul { padding-left: 1.2em; }
 .legal a { text-decoration-color: var(--aviso); }
+
+/* Feedback al añadir un plato (se suma a la animación .sumado) */
+.plato.is-added { outline: 2px solid var(--brasa, #e8643a); outline-offset: -2px; }
+
+/* Acento cálido de marca en la fotografía principal */
+.pantalla__foto { border-color: rgba(232, 100, 58, 0.45); box-shadow: 0 24px 60px -20px rgba(232, 100, 58, 0.22); }
+
+/* Columna fija en móvil para la tabla de alérgenos */
+.tabla-alerg thead th:first-child,
+.tabla-alerg tbody th { position: sticky; left: 0; z-index: 2; background-color: var(--panel); }
+.tabla-alerg thead th:first-child { background-color: var(--barra); z-index: 3; }
+.tabla-alerg tbody tr.resaltar th { background-color: #4a1f1b; }
+
+/* Pista visual de desplazamiento horizontal en el selector de categorías */
+@media (max-width: 1039px) {
+  .rail { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent 100%); mask-image: linear-gradient(to right, #000 85%, transparent 100%); padding-right: 1.5rem; }
+}
+
+/* Enlace dentro de la franja amarilla del pie: que no se vuelva invisible al pasar el ratón */
+.pie__aviso .enlace, .pie__aviso .enlace:hover { color: var(--tinta); text-decoration-color: currentColor; }

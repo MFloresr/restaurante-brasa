@@ -14,7 +14,7 @@ import { sitio } from '../lib/sitio';
     const dentro = tramos.find(([a, c]) => hora >= a && hora < c);
     if (dentro) {
       el.dataset.estado = 'abierto';
-      el.textContent = `Abierto ahora, hasta las ${dentro[1]}`;
+      el.textContent = `Abierto ahora, hasta las ${dentro[1] === '24:00' ? '00:00' : dentro[1]}`;
     } else {
       el.dataset.estado = 'cerrado';
       const proximo = tramos.find(([a]) => hora < a);

@@ -118,13 +118,14 @@ const jsonld = {
 </Base>
 
 <script>
-  import { guardarTicket, leerTicket, sumar, formatoEuros, totalUnidades } from '../lib/ticket';
+  import { guardarTicket, leerTicket, sumar, formatoEuros, totalUnidades, sincronizarTicketConCarta } from '../lib/ticket';
 
   type P = { id: string; nombre: string; categoria: string; precio: number; unidad: string; descripcion: string; alergenos: string[]; vegetariano: boolean; vegano: boolean; foto: string | null; fotoAlt: string };
   const raiz = document.getElementById('tpv')!;
   const platos: P[] = JSON.parse(raiz.dataset.platos || '[]');
   const iva = Number(raiz.dataset.iva), minimo = Number(raiz.dataset.minimo);
   const porId = new Map(platos.map((p) => [p.id, p]));
+  sincronizarTicketConCarta(platos); // quita del ticket guardado los platos que ya no existen
   const NOMBRE_ALERG: Record<string, string> = { gluten: 'Gluten', crustaceos: 'Crustáceos', huevos: 'Huevos', pescado: 'Pescado', cacahuetes: 'Cacahuetes', soja: 'Soja', lacteos: 'Lácteos', 'frutos-secos': 'Frutos de cáscara', apio: 'Apio', mostaza: 'Mostaza', sesamo: 'Sésamo', sulfitos: 'Sulfitos', altramuces: 'Altramuces', moluscos: 'Moluscos' };
   const NOMBRE_CAT: Record<string, string> = { picar: 'Para picar', brasa: 'A la brasa', arroces: 'Arroces', postres: 'Postres', bebidas: 'Bebidas' };
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -207,9 +208,15 @@ const jsonld = {
   // --- Añadir platos ---
   const anadir = (id: string, tarjeta?: HTMLElement | null) => {
     sumar(id, 1);
+    navigator.vibrate?.(15); // pequeño toque en móviles que lo permiten
     const p = porId.get(id)!;
     $('anuncio').textContent = `${p.nombre} añadido al ticket. Total: ${formatoEuros(calculo().total)}.`;
-    if (tarjeta) { tarjeta.classList.remove('sumado'); void tarjeta.offsetWidth; tarjeta.classList.add('sumado'); }
+    if (tarjeta) {
+      tarjeta.classList.remove('sumado'); void tarjeta.offsetWidth; tarjeta.classList.add('sumado');
+      tarjeta.classList.add('is-added');
+      clearTimeout(Number(tarjeta.dataset.t || 0));
+      tarjeta.dataset.t = String(window.setTimeout(() => tarjeta.classList.remove('is-added'), 500));
+    }
   };
   $('lista').addEventListener('click', (e) => {
     const t = e.target as HTMLElement;

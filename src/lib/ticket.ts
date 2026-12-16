@@ -21,7 +21,15 @@ export function sumar(id: string, delta = 1) {
 }
 export const totalUnidades = () => leerTicket().reduce((s, l) => s + l.cantidad, 0);
 
+// Quita del ticket los platos que ya no están en la carta (por si cambia el catálogo). Solo guarda si hubo cambios.
+export function sincronizarTicketConCarta(platosValidos: PlatoResumen[]) {
+  const validos = new Set(platosValidos.map((p) => p.id));
+  const actuales = leerTicket();
+  const limpias = actuales.filter((l) => l && typeof l.id === 'string' && validos.has(l.id) && Number.isFinite(l.cantidad) && l.cantidad > 0);
+  if (limpias.length !== actuales.length) guardarTicket(limpias);
+}
+
 let carta: Promise<PlatoResumen[]> | null = null;
-export const cargarCarta = () => (carta ??= fetch('/datos/carta.json').then((r) => r.json()));
+export const cargarCarta = (): Promise<PlatoResumen[]> => (carta ??= fetch('/datos/carta.json').then((r) => r.json() as Promise<PlatoResumen[]>));
 
 export const formatoEuros = (n: number) => `${new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)} €`;

@@ -22,7 +22,7 @@ export const sitio = {
   reservas: { maxPersonas: 10, turnos: { comida: ['13:00', '13:30', '14:00', '14:30', '15:00'], cena: ['20:30', '21:00', '21:30', '22:00', '22:30'] } },
   horarios: [
     { etiqueta: 'Martes a jueves', tramos: [{ abre: '13:00', cierra: '16:00' }, { abre: '20:00', cierra: '23:30' }] },
-    { etiqueta: 'Viernes y sábados', tramos: [{ abre: '13:00', cierra: '16:30' }, { abre: '20:00', cierra: '00:30' }] },
+    { etiqueta: 'Viernes y sábados', tramos: [{ abre: '13:00', cierra: '16:30' }, { abre: '20:00', cierra: '00:00' }] },
     { etiqueta: 'Domingos', tramos: [{ abre: '13:00', cierra: '17:00' }] },
     { etiqueta: 'Lunes', tramos: [] },
   ] as Horario[],
@@ -32,8 +32,8 @@ export const sitio = {
     2: [['13:00', '16:00'], ['20:00', '23:30']],
     3: [['13:00', '16:00'], ['20:00', '23:30']],
     4: [['13:00', '16:00'], ['20:00', '23:30']],
-    5: [['13:00', '16:30'], ['20:00', '23:59']],
-    6: [['13:00', '16:30'], ['20:00', '23:59']],
+    5: [['13:00', '16:30'], ['20:00', '24:00']], // 24:00 = medianoche (se muestra como 00:00)
+    6: [['13:00', '16:30'], ['20:00', '24:00']],
   } as Record<number, string[][]>,
   responsableLegal: {
     razonSocial: '[Razón social del cliente]',
