@@ -1,5 +1,6 @@
 ---
 import { menu, sitio } from '../lib/sitio';
+import Tema from './Tema.astro';
 interface Props { ruta: string }
 const { ruta } = Astro.props;
 const actual = (href: string) => (ruta === href || (href !== '/' && ruta.startsWith(href)) ? 'page' : undefined);
@@ -17,6 +18,7 @@ const actual = (href: string) => (ruta === href || (href !== '/' && ruta.startsW
       </ul>
     </nav>
     <div class="cabecera__acciones">
+      <Tema />
       <div class="estado" aria-hidden="true"><span class="estado__reloj num" data-reloj>--:--</span><span class="estado__texto" data-estado-local>Cargando…</span></div>
       <a class="ticket-btn" href="/pedido/" data-ticket-enlace aria-label="Ticket vacío">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-2.4-1.6L13.2 21 12 20.2 10.8 21l-2.4-1.6L6 21V3Z" /><path d="M9 8h6M9 12h6" /></svg>

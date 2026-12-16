@@ -32,6 +32,16 @@ const datos = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
     <link rel="canonical" href={canonica} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#0f1114" />
+    <script is:inline>
+      // Tema de color antes de pintar: lo guardado o, si no hay nada, oscuro de 20:00 a 08:00 y claro de día.
+      (function () {
+        var d = document.documentElement, p = null;
+        try { p = localStorage.getItem('tema'); } catch (e) {}
+        var h = new Date().getHours();
+        var t = p === 'claro' || p === 'oscuro' ? p : (h >= 20 || h < 8 ? 'oscuro' : 'claro');
+        d.dataset.tema = t; d.dataset.pref = p === 'claro' || p === 'oscuro' ? p : 'auto';
+      })();
+    </script>
     {robots && <meta name="robots" content={robots} />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
