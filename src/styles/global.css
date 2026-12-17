@@ -398,9 +398,6 @@ td.centro, th.centro { text-align: center; }
 .tema { width: 46px; height: 46px; display: grid; place-items: center; background: var(--panel-2); color: var(--texto); border: 2px solid var(--borde); border-radius: 12px; cursor: pointer; transition: border-color 0.15s, transform 0.08s; }
 .tema:hover { border-color: var(--gris); }
 .tema:active { transform: translateY(1px); }
-.tema__ico { display: none; }
-html[data-pref='auto'] .tema__ico--auto, html[data-pref='claro'] .tema__ico--claro, html[data-pref='oscuro'] .tema__ico--oscuro { display: block; }
-html:not([data-pref]) .tema__ico--auto { display: block; }
 
 html[data-tema='claro'] {
   color-scheme: light;

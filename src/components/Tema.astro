@@ -3,10 +3,29 @@
 ---
 
 <button class="tema" type="button" aria-label="Tema de color: automático, según la hora. Pulsa para cambiarlo." title="Tema de color">
-  <svg class="tema__ico tema__ico--auto" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" /></svg>
-  <svg class="tema__ico tema__ico--claro" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
-  <svg class="tema__ico tema__ico--oscuro" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
+  <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g class="llama"><path d="M16 2.6c1.2 4.6 8.2 8 8.2 15a8.2 8.2 0 0 1-16.4 0c0-3.4 1.8-5.2 3-7 .6 2.4 1.8 3.6 2.8 3.6-.2-4.6-.4-8.2 2.4-11.6z"/><path class="interior" d="M16 15.4c2.2 2.8 3.8 4.2 3.8 6.6a3.8 3.8 0 0 1-7.6 0c0-1.8 1.4-3.2 2-4.4.8 1.2 1.4 1.6 1.8 1.6z" fill="var(--tema-acento)" stroke="var(--tema-acento)" stroke-width="1.2"/></g><path d="M5 29.4h22" stroke-width="2.2"/><g class="n chispas"><path d="M25.6 6.2v.1M7 9v.1M27.5 13v.1" stroke="var(--tema-acento)" stroke-width="2.6"/></g></svg>
 </button>
+<style is:global>
+.tema svg { width: 28px; height: 28px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: filter .4s; }
+.tema svg * { transform-box: view-box; }
+.tema .d, .tema .n { transition: opacity .35s ease, transform .55s cubic-bezier(.3,1.5,.5,1); }
+:root[data-tema='oscuro'] .tema .d { opacity: 0; }
+:root:not([data-tema='oscuro']) .tema .n { opacity: 0; }
+.tema--pop svg { animation: tema-pop .55s cubic-bezier(.3,1.5,.5,1); }
+@keyframes tema-pop { 0% { transform: scale(.7) rotate(-14deg); } 60% { transform: scale(1.12) rotate(5deg); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tema svg, .tema svg * { transition: none !important; animation: none !important; } }
+
+.tema .llama { transform-origin: 16px 28px; transform: scale(.78); transition: transform .6s cubic-bezier(.3,1.5,.5,1); }
+:root[data-tema='oscuro'] .tema .llama { transform: scale(1); }
+.tema .interior { opacity: .15; transition: opacity .5s; }
+:root[data-tema='oscuro'] .tema .interior { opacity: 1; }
+:root[data-tema='oscuro'] .tema svg { filter: drop-shadow(0 0 4px var(--tema-acento)); }
+
+.tema { position: relative; --tema-acento: #ff7a1a; --tema-fondo: var(--panel-2); }
+.tema svg { transition: transform .25s, filter .4s; }
+.tema:hover svg { transform: rotate(-8deg) scale(1.08); }
+html[data-pref='auto'] .tema::after { content: ''; position: absolute; right: 5px; bottom: 5px; width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .55; }
+</style>
 <span class="solo-lectores" id="tema-estado" role="status" aria-live="polite"></span>
 
 <script>
