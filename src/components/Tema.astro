@@ -1,0 +1,38 @@
+---
+// Botón del tema de color: automático (según la hora), claro u oscuro.
+---
+
+<button class="tema" type="button" aria-label="Tema de color: automático, según la hora. Pulsa para cambiarlo." title="Tema de color">
+  <svg class="tema__ico tema__ico--auto" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" /></svg>
+  <svg class="tema__ico tema__ico--claro" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+  <svg class="tema__ico tema__ico--oscuro" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
+</button>
+<span class="solo-lectores" id="tema-estado" role="status" aria-live="polite"></span>
+
+<script>
+  const NOMBRES: Record<string, string> = { auto: 'automático, según la hora', claro: 'claro', oscuro: 'oscuro' };
+  const raiz = document.documentElement;
+  const boton = document.querySelector<HTMLButtonElement>('.tema');
+  const estado = document.getElementById('tema-estado');
+  const horaOscura = () => { const h = new Date().getHours(); return h >= 20 || h < 8; };
+  const aplicar = (pref: string) => {
+    const t = pref === 'claro' || pref === 'oscuro' ? pref : horaOscura() ? 'oscuro' : 'claro';
+    raiz.dataset.tema = t; raiz.dataset.pref = pref;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'oscuro' ? '#0f1114' : '#fbf9f3');
+    boton?.setAttribute('aria-label', `Tema de color: ${NOMBRES[pref]}. Pulsa para cambiarlo.`);
+  };
+  const actual = () => raiz.dataset.pref || 'auto';
+  boton?.addEventListener('click', () => {
+    const efectivo = raiz.dataset.tema;
+    const orden = actual() === 'auto' ? (efectivo === 'oscuro' ? ['claro', 'oscuro', 'auto'] : ['oscuro', 'claro', 'auto']) : actual() === 'claro' ? ['oscuro', 'auto', 'claro'] : ['auto', 'claro', 'oscuro'];
+    const sig = orden[0];
+    try { if (sig === 'auto') localStorage.removeItem('tema'); else localStorage.setItem('tema', sig); } catch { /* sin almacenamiento: el cambio dura hasta recargar */ }
+    aplicar(sig);
+    if (estado) estado.textContent = `Tema ${NOMBRES[sig]}`;
+  });
+  // En modo automático, la página sigue la hora aunque se quede abierta.
+  const revisar = () => { if (actual() === 'auto') aplicar('auto'); };
+  setInterval(revisar, 300000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) revisar(); });
+  aplicar(actual());
+</script>
