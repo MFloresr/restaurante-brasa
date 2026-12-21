@@ -31,6 +31,16 @@ const datos = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonica} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/pwa/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Brasa Nova" />
+    <script is:inline>
+      // Guarda el aviso de instalación del navegador: llega muy pronto y solo una vez.
+      window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__instalacion = e; window.dispatchEvent(new Event('instalacion-cambio')); });
+      window.addEventListener('appinstalled', function () { window.__instalacion = null; window.dispatchEvent(new Event('instalacion-cambio')); });
+    </script>
     <meta name="theme-color" content="#0f1114" />
     <script is:inline>
       // Tema de color antes de pintar: lo guardado o, si no hay nada, oscuro de 20:00 a 08:00 y claro de día.
